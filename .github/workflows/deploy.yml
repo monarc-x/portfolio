@@ -32,7 +32,10 @@ jobs:
 
       - run: npm run build
         env:
-          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # El sitio se sirve en monarc-x.github.io/portfolio. configure-pages
+          # devolvía base_path vacío, así que lo fijamos a mano.
+          # Al usar un dominio propio (jorgecode.space) cambiar a "".
+          PAGES_BASE_PATH: /portfolio
 
       - run: touch out/.nojekyll
 
